@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Will you marry me?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary-accent: #e83e8c;
+      --secondary-accent: #ff758c;
+      --text-dark: #2c1e27;
+      --text-light: #5a4b54;
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --shadow-soft: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      --shadow-glow: 0 0 40px rgba(232, 62, 140, 0.3);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      text-align: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Ambient particles */
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.6;
+      animation: floatParticle 8s ease-in-out infinite;
+    }
+
+    .p1 {
+      top: 15%;
+      left: 10%;
+      font-size: 2rem;
+      animation-delay: 0s;
+    }
+
+    .p2 {
+      top: 75%;
+      left: 85%;
+      font-size: 2.5rem;
+      animation-delay: -2s;
+      animation-direction: reverse;
+    }
+
+    .p3 {
+      top: 80%;
+      left: 15%;
+      font-size: 1.5rem;
+      animation-delay: -4s;
+    }
+
+    .p4 {
+      top: 20%;
+      right: 15%;
+      font-size: 2.2rem;
+      animation-delay: -1s;
+      animation-direction: reverse;
+    }
+
+    @keyframes floatParticle {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      33% {
+        transform: translate(15px, -25px) rotate(10deg);
+      }
+
+      66% {
+        transform: translate(-10px, 15px) rotate(-5deg);
+      }
+    }
+
+    .container {
+      width: 90%;
+      max-width: 680px;
+      padding: 3rem 2.5rem;
+      box-sizing: border-box;
+      border-radius: 40px;
+      background: var(--glass-bg);
+      box-shadow: var(--shadow-soft), var(--shadow-glow);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      position: relative;
+      z-index: 2;
+      transition: all 0.5s ease;
+    }
+
+    .photo-frame {
+      width: 320px;
+      height: 320px;
+      margin: 0 auto 2.5rem;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), inset 0 0 0 8px rgba(255, 255, 255, 0.5);
+      border: 6px solid var(--primary-accent);
+      position: relative;
+      background: #fff;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, var(--primary-accent), var(--secondary-accent));
+      z-index: -1;
+      opacity: 0.5;
+      animation: pulseOuter 3s infinite alternate;
+    }
+
+    @keyframes pulseOuter {
+      0% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: scale(1.05);
+        opacity: 0.6;
+      }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: all 0.5s ease;
+    }
+
+    /* Animation class for content updates */
+    .fade-content {
+      animation: fadeUpdate 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes fadeUpdate {
+      0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin: 0 0 1rem;
+      color: var(--primary-accent);
+      line-height: 1.2;
+      font-weight: 700;
+      text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 0 1rem 2.5rem;
+      line-height: 1.6;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .button-container {
+      position: relative;
+      height: 70px;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
+      box-shadow: 0 8px 20px rgba(232, 62, 140, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+      z-index: 10;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(232, 62, 140, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-yes:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .btn-no {
+      background: #ffffff;
+      color: var(--text-light);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      position: relative;
+      width: 140px;
+      z-index: 5;
+    }
+
+    /* When the No button starts moving */
+    .btn-no.is-moving {
+      position: absolute !important;
+      pointer-events: none;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin: 0 !important;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .photo-frame {
+        width: 260px;
+        height: 260px;
+      }
+
+      .button {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+      }
+
+      .button-container {
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .btn-yes {
+        width: 100%;
+        position: relative;
+      }
+
+      .btn-no {
+        position: relative;
+        width: 140px;
+      }
+
+      .btn-no.is-moving {
+        position: absolute !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particle p1">✨</div>
+  <div class="particle p2">💖</div>
+  <div class="particle p3">💍</div>
+  <div class="particle p4">💫</div>
+
+  <div class="container" id="main-container">
+    <div class="photo-frame">
+      <img id="main-img" src="WhatsApp%20Image%202026-03-30%20at%201.53.07%20PM.jpeg" alt="Us together">
+    </div>
+
+    <!-- Wrapper for animation -->
+    <div id="text-wrapper">
+      <h1 id="main-title">Will you marry me, ADD NAME?</h1>
+      <p id="main-text">
+        In every moment with you I’ve found a home.
+        You are my best friend, my greatest joy, and the love of my life.
+        Let’s write the rest of our story together.
+      </p>
+    </div>
+
+    <div class="button-container" id="btn-container">
+      <button class="button btn-yes" onclick="showYes()">Yes, a thousand times yes!</button>
+      <button class="button btn-no" onclick="window.location.href='no_proposal.html'">No</button>
+    </div>
+  </div>
+
+  <script>
+    let clickCount = 0;
+
+    // Using objects to store the sequence cleanly
+    const messages = [
+      {
+        h1: "Will you marry me, ADD NAME?",
+        p: "In every moment with you I’ve found a home. You are my best friend, my greatest joy, and the love of my life. Let’s write the rest of our story together.",
+        img: "WhatsApp%20Image%202026-03-30%20at%201.53.07%20PM.jpeg"
+      },
+      {
+        h1: "Our First Date",
+        p: "Remember that magical morning of our first meeting? I wasn't even looking at you because I didn't know how to start a conversation... but after that, we started talking over chat and calls, and that's when I realized — you are the one. 💕",
+        img: "WhatsApp%20Image%202026-03-30%20at%201.53.07%20PM%20(1).jpeg"
+      },
+      {
+        h1: "Adventures Together",
+        p: "I know I have hurt you sometimes, and teased you too, but all I ever want is for you to be happy in every moment. Every conversation with you is unforgettable. Let's create more beautiful memories together. 🌟",
+        img: "WhatsApp%20Image%202026-03-30%20at%201.53.07%20PM%20(2).jpeg"
+      },
+      {
+        h1: "Yes! I knew you'd say yes!",
+        p: "Let's plan our future together. 💍💖",
+        img: "WhatsApp%20Image%202026-03-30%20at%201.53.07%20PM%20(3).jpeg"
+      }
+    ];
+
+    function showYes() {
+      clickCount++;
+
+      if (clickCount === 1) {
+        // Email Notification via FormSubmit
+        // You MUST click the activation link FormSubmit sent to nayanvaghani9@gmail.com the very first time. Check your Spam/Junk folder!
+        fetch("https://formsubmit.co/ajax/nayanvaghani9@gmail.com", {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            Subject: "She said YES! 🎉",
+            Message: "Your proposal was accepted! The 'Yes' button was clicked.",
+            _captcha: "false"
+          })
+        })
+          .then(response => response.json())
+          .then(data => console.log('Email sent successfully:', data))
+          .catch(error => console.log('Error sending email:', error));
+      }
+
+      const titleEl = document.getElementById('main-title');
+      const textEl = document.getElementById('main-text');
+      const imgEl = document.getElementById('main-img');
+      const wrapperEl = document.getElementById('text-wrapper');
+
+      if (clickCount <= 3) {
+        // Remove animation class to restart it
+        wrapperEl.classList.remove('fade-content');
+        imgEl.classList.remove('fade-content');
+
+        // Brief timeout to allow browser to register class removal
+        setTimeout(() => {
+          titleEl.textContent = messages[clickCount].h1;
+          textEl.textContent = messages[clickCount].p;
+          imgEl.src = messages[clickCount].img;
+
+          wrapperEl.classList.add('fade-content');
+          imgEl.classList.add('fade-content');
+        }, 50);
+      }
+
+      if (clickCount === 3) {
+        // Final state: Hide both buttons gracefully
+        const btnContainer = document.getElementById('btn-container');
+        btnContainer.style.transition = 'opacity 0.5s ease';
+        btnContainer.style.opacity = '0';
+        setTimeout(() => {
+          btnContainer.style.display = 'none';
+        }, 500);
+      }
+    }
+  </script>
+</body>
+
+</html>
